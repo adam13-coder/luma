@@ -183,7 +183,8 @@ const ADMIN=['approve','tv','tc','ban','proof','del','delok','edit','savee'];
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(ADMIN.includes(a)&&!admin)return;if(await A[a](b.dataset.id)===false)return;save();if(a!=='close')render()});
 /* ===== الإقلاع: تحميل الحالة المشتركة ثم تحديث دوري (البث والهدايا لحظياً) ===== */
 async function boot(){render();await api('state',{});render();
-  setInterval(async()=>{if(room||page==='live'){await api('state',{});if(page==='live')render()}},4000)}
+  setInterval(async()=>{if(document.activeElement&&['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(room||page==='live'){await api('state',{});if(page==='live')render()}},4000)
+
 boot();
 </script>
 </body>
