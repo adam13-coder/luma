@@ -138,8 +138,8 @@ live(){const me=U(S.me),can=me&&me.st==='ok'&&(me.type==='c'||rising(me)),r=S.li
 const $=id=>document.getElementById(id);
 function render(){
 $('nav').innerHTML=[['home','الرئيسية'],['rank','الترتيب'],['ads','الإعلانات'],['fans','الجمهور'],['live','البث'],['join','التسجيل']].map(([k,t])=>btn('go',k,k==='join'?'id':k==='ads'?'ad':k,t,page===k?'on':'')).join('');
-$('app').innerHTML=`<div class="row" style="justify-content:space-between"><h1>لوما</h1><small>${I('gift')} رصيدك ${S.bal} نقطة</small></div>${page==='rank'?'':star()}${V[page]()}<footer>${btn('login',0,'id','دخول الإدارة')}</footer>`;
-$('tk').textContent=S.log.slice(0,6).join('  |  ')||'أهلاً بك في لوما، كن أول المنضمين'}
+$('app').innerHTML=`<div class="row" style="justify-content:space-between"><h1>luma</h1><small>${I('gift')} رصيدك ${S.bal} نقطة</small></div>${page==='rank'?'':star()}${V[page]()}<footer>${btn('login',0,'id','دخول الإدارة')}</footer>`;
+$('tk').textContent=S.log.slice(0,6).join('  |  ')||'أهلاً بك في luma، كن أول المنضمين'}
 let tm;function toast(t){const e=$('ts');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(()=>e.style.display='none',2500);return false}
 const modal=h=>{$('mb').innerHTML=h+btn('close',0,'','إغلاق');$('md').style.display='grid'};
 const close=()=>$('md').style.display='none';
