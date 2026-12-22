@@ -102,7 +102,7 @@ const card=(x,i,cls='s2')=>`<article class="box ${cls} ${crowned(x)?'gold':''}">
 const star=()=>{const x=board()[0];return x?`<div class="box hero row">${I('crown')}${av(x)}<b>نجم الأسبوع العالمي: ${E(x.n)}</b><small>${pts(x)} نقطة</small></div>`:''};
 
 /* ===== الحالة الفارغة وصور البروفايل ===== */
-const empty=()=>`<div class="box hero" style="text-align:center;padding:36px 16px"><h2>أهلاً بك في لوما</h2><p class="m">لا يوجد صناع محتوى مسجلون بعد. المقعد الأول في انتظارك.</p>${btn('go','join','id','التسجيل وإثبات الملكية','p')}</div>`;
+const empty=()=>`<div class="box hero" style="text-align:center;padding:36px 16px"><h2> luma أهلاً بك فيا</h2><p class="m">لا يوجد صناع محتوى مسجلون بعد. المقعد الأول في انتظارك.</p>${btn('go','join','id','التسجيل وإثبات الملكية','p')}</div>`;
 const pic={};
 const pick=(id,uid='')=>`<label class="pick"><span class="av">${pic[id]?`<img src="${pic[id]}" alt="معاينة">`:I('plus')}</span>${uid?'تغيير الصورة':'اختر صورة البروفايل'}<input id="${id}" type="file" accept="image/*" data-uid="${uid}"></label>`;
 /* قراءة بـ FileReader ثم ضغط بـ Canvas، مع قص مربع لصور البروفايل */
