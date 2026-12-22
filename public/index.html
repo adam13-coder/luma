@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوما | ترتيب صناع المحتوى العرب</title>
+<meta name="claude:search" content="لوما منصة عربية لترتيب صناع المحتوى بالتصويت والهدايا والمتابعة، مع ساحة منشورات وطلبات إعلانات. تصميم داكن حاد بلون ذهبي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08080A;--c:#111115;--t:#FAFAFA;--m:#A1A1AA;--l:rgba(255,255,255,.08);--g:#EAB308;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font:14px/1.7 'IBM Plex Sans Arabic',sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,b.n{font-family:Cairo,sans-serif}
+h2{margin:20px 0 10px;font-size:19px}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;vertical-align:middle;flex:none}
+button,input,textarea,select{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:4px;padding:7px 11px}
+button{cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+button:hover,button.on{border-color:var(--g);color:var(--g)}
+.p{background:var(--g);color:#000;font-weight:600}.p:hover{color:#000}
+input,textarea,select{width:100%;margin-bottom:8px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--c);border-top:1px solid var(--l);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;flex-direction:column;border:0;font-size:11px;gap:0}
+main{max-width:1000px;margin:auto;padding:14px 14px 90px}
+.tick{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--l);color:var(--m);padding:6px}
+.tick span{display:inline-block;animation:k 30s linear infinite}
+@keyframes k{from{transform:translateX(-60%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.tick span{animation:none}}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(6,1fr)}
+.box{background:var(--c);border:1px solid var(--l);border-radius:6px;padding:14px;grid-column:span 6;min-width:0}
+.gold{border-color:var(--g)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:4px;border:1px solid var(--l);display:grid;place-items:center;font:700 18px Cairo;position:relative;flex:none;background:#1b1b21}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.av .cr{position:absolute;top:-17px;width:28px;height:22px}
+.ver{color:#0EA5E9}
+small,.m{color:var(--m)}
+.big{font-size:30px;line-height:1.3;color:var(--g)}
+.hero{background:linear-gradient(#111115,#111115);border-color:var(--g)}
+#md{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;padding:16px}
+#md>div{width:min(420px,100%);max-height:85vh;overflow:auto}
+#ts{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));inset-inline:16px;margin:auto;max-width:360px;background:var(--g);color:#000;padding:10px;border-radius:4px;text-align:center;font-weight:600;z-index:10;display:none}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td{padding:6px;border-bottom:1px solid var(--l)}
+footer{text-align:center;margin-top:30px}
+.pick{display:inline-flex;gap:8px;align-items:center;cursor:pointer;border:1px solid var(--l);border-radius:4px;padding:6px 10px;margin:6px 0;position:relative}
+.pick:hover,.pick:focus-within{border-color:var(--g)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.box>.pick{display:flex}
+@media(min-width:800px){.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+nav{inset:0 0 0 auto;width:190px;flex-direction:column;border:0;border-left:1px solid var(--l);padding:20px 8px}
+nav button{flex:0;flex-direction:row;justify-content:flex-start;font-size:14px;gap:8px;padding:10px}
+body{padding-right:190px}main{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="tick"><span id="tk"></span></div>
+<main id="app"></main>
+<div id="md"><div class="box" id="mb"></div></div>
+<div id="ts" role="status"></div>
+<script>
+/* ===== الإعدادات: حدود التاج والتوثيق (كلمة مرور الإدارة على السيرفر: ADMIN_PASS) ===== */
+const CFG={crown:1000,verify:500,rise:200};
+const CATS=['ألعاب','تقنية','كوميديا','محتوى تعليمي','لايف ستايل'];
+const GIFTS={rocket:['صاروخ',50],crown:['تاج',100],gem:['ماسة',250]};
+
+/* ===== أيقونات خطية ===== */
+const P={home:'M3 11l9-8 9 8v10H3z',rank:'M4 21V10h4v11M10 21V3h4v18M16 21v-7h4v7',ad:'M3 10v4h4l10 5V5L7 10z',fans:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-8 14-8 14 0M17 4a4 4 0 010 7M18 14c3 1 4 3 4 7',id:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6',ok:'M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4zM8 12l3 3 5-6',plus:'M12 5v14M5 12h14',vote:'M6 15l6-6 6 6',gift:'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C7 7 7 2 12 7c5-5 5 0 0 0',heart:'M12 21C-4 11 6-1 12 7c6-8 16 4 0 14',rocket:'M12 2c5 4 5 10 2 15h-4C7 12 7 6 12 2zM10 17l-4 4v-7M14 17l4 4v-7',crown:'M3 19h18L22 6l-6 5-4-8-4 8-6-5z',gem:'M6 3h12l4 6-10 12L2 9zM2 9h20'};
+P.live='M2 12h4l3-8 4 16 3-8h6';P.eye='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6';P.rose='M12 22v-9M12 13C8 13 6 10 6 6c4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7';P.galaxy='M12 3a9 9 0 100 18 9 9 0 000-18zM12 8c-4 0-4 8 0 8s4-8 0-8M3 12c6-6 12 6 18 0';
+const I=n=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const CROWN='<svg class="cr" viewBox="0 0 28 22" style="stroke:none"><path fill="#EAB308" d="M2 18L0 3l8 6 6-9 6 9 8-6-2 15z"/><path fill="#A16207" d="M14 0l6 9 8-6-2 15H14zM2 19h24v3H2z"/><path fill="#FEF08A" d="M14 4l-4 8 4 4z"/></svg>';
+
+/* ===== البيانات: مشتركة من السيرفر ===== */
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={u:[],p:[],ads:[],log:[],live:[],me:null,bal:0,fol:{},liked:{},voted:{}},cur=0,room=0,TK='';
+try{TK=sessionStorage.lt||''}catch(e){}
+/* معرّف ثابت لهذا المتصفح (يحدد رصيدك وتصويتك وملكية حسابك) */
+const VID=(()=>{try{let v=localStorage.luma_vid;if(!v){v=(crypto.randomUUID?crypto.randomUUID():'v'+Math.random().toString(36).slice(2)+Date.now());localStorage.luma_vid=v}return v}catch(e){return 'v'+Math.random().toString(36).slice(2)+Date.now()}})();
+const save=()=>{};
+async function api(p,b={}){let j;
+  try{const r=await fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json','x-admin':TK},body:JSON.stringify({vid:VID,room,...b})});
+    j=await r.json();if(r.status===401){TK='';try{sessionStorage.removeItem('lt')}catch(e){}}}
+  catch(e){j={err:'تعذّر الاتصال بالسيرفر'}}
+  if(j.s){S=j.s;admin=!!S.adm;if(!admin&&page==='admin')page='home'}
+  if(j.err)toast(j.err);else if(j.msg)toast(j.msg);return j}
+const LG={rose:['وردة',20,'rose'],lion:['أسد ذهبي',100,'crown'],galaxy:['مجرة',300,'galaxy']};
+
+/* ===== الترتيب والتاج والتوثيق ===== */
+const U=id=>S.u.find(x=>x.id==id);
+const pts=x=>x.v+x.g+x.fl;
+const rising=x=>x.type==='f'&&pts(x)>=CFG.rise;
+const board=()=>S.u.filter(x=>x.st==='ok'&&(x.type==='c'||rising(x))).sort((a,b)=>pts(b)-pts(a));
+const crowned=x=>x.st==='ok'&&(x.cm??(pts(x)>=CFG.crown||pts(x)>0&&board()[0]===x));
+const verified=x=>x.st==='ok'&&(x.vm??x.v>CFG.verify);
+
+/* ===== مكوّنات العرض ===== */
+const av=x=>`<div class="av">${crowned(x)?CROWN:''}${x.img?`<img src="${E(x.img)}" alt="">`:E(x.n[0])}</div>`;
+const who=x=>`<div class="row" style="margin-top:8px">${av(x)}<div><b>${E(x.n)}</b> ${verified(x)?`<span class="ver" title="موثّق">${I('ok')}</span>`:''}<br><small><bdi>${E(x.h||'')}</bdi> ${rising(x)?'صانع صاعد':E(x.cat||'')}</small></div></div>`;
+const btn=(a,id,ic,t,cls='')=>`<button class="${cls}" data-a="${a}" data-id="${id}">${ic?I(ic):''}${t}</button>`;
+const follow=x=>btn('follow',x.id,'plus',S.fol[x.id]?'متابَع':'متابعة',S.fol[x.id]?'on':'');
+const acts=x=>`<div class="row" style="margin-top:10px">${follow(x)}${btn('vote',x.id,'vote','تصويت')}${btn('gifts',x.id,'gift','إرسال هدية')}${btn('prof',x.id,'eye','الملف الشخصي')}</div>`;
+const card=(x,i,cls='s2')=>`<article class="box ${cls} ${crowned(x)?'gold':''}">${i!=null?`<b class="n big">#${i+1}</b>`:''}${who(x)}<p class="m">${E(x.bio)}</p><b class="n">${pts(x)}</b> <small>نقطة: ${x.v} صوت، ${x.g} هدايا، ${x.fl} متابع</small>${acts(x)}</article>`;
+const star=()=>{const x=board()[0];return x?`<div class="box hero row">${I('crown')}${av(x)}<b>نجم الأسبوع العالمي: ${E(x.n)}</b><small>${pts(x)} نقطة</small></div>`:''};
+
+/* ===== الحالة الفارغة وصور البروفايل ===== */
+const empty=()=>`<div class="box hero" style="text-align:center;padding:36px 16px"><h2>أهلاً بك في لوما</h2><p class="m">لا يوجد صناع محتوى مسجلون بعد. المقعد الأول في انتظارك.</p>${btn('go','join','id','التسجيل وإثبات الملكية','p')}</div>`;
+const pic={};
+const pick=(id,uid='')=>`<label class="pick"><span class="av">${pic[id]?`<img src="${pic[id]}" alt="معاينة">`:I('plus')}</span>${uid?'تغيير الصورة':'اختر صورة البروفايل'}<input id="${id}" type="file" accept="image/*" data-uid="${uid}"></label>`;
+/* قراءة بـ FileReader ثم ضغط بـ Canvas، مع قص مربع لصور البروفايل */
+const shrink=(f,max,sq)=>new Promise(r=>{const fr=new FileReader();fr.onerror=()=>r('');fr.onload=()=>{const im=new Image();im.onerror=()=>r('');im.onload=()=>{const w=sq?Math.min(im.width,im.height):im.width,h=sq?w:im.height,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.fillStyle='#111115';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.75))};im.src=fr.result};fr.readAsDataURL(f)});
+document.addEventListener('change',async e=>{const i=e.target,f=i.files&&i.files[0];if(i.type!=='file'||!f)return;if(i.id==='cs')return;const d=await shrink(f,256,true);if(!d)return toast('تعذّر قراءة الصورة، جرّب ملف JPG أو PNG');const uid=i.dataset.uid;if(uid){if(!admin&&uid!=S.me)return;const j=await api(admin?'admin':'act',{a:'img',id:uid,img:d});if(!j.err){render();toast('تم تحديث الصورة')}}else{pic[i.id]=d;i.parentNode.querySelector('.av').innerHTML=`<img src="${d}" alt="معاينة">`}});
+
+/* ===== الصفحات ===== */
+let page='home',cat='الكل',admin=false;
+const V={
+home(){const me=U(S.me);if(!board().length&&!S.p.length&&!(me&&me.type==='c'&&me.st==='ok'))return empty();return `<h2>ساحة التفاعل</h2><div class="grid">${me&&me.type==='c'&&me.st==='ok'?`<div class="box"><textarea id="post" maxlength="300" placeholder="ماذا تنشر اليوم؟"></textarea>${btn('post',0,'plus','نشر','p')}</div>`:'<div class="box m">النشر متاح لصناع المحتوى بعد اعتماد حساباتهم من صفحة التسجيل.</div>'}${S.p.map((p,i)=>{const x=U(p.u);return x&&x.st==='ok'?`<article class="box ${i%3?'s3':'s6'}">${who(x)}<p style="margin:10px 0">${E(p.t)}</p><div class="row">${btn('like',p.id,'heart',p.l,S.liked[p.id]?'on':'')}${follow(x)}${btn('vote',x.id,'vote','تصويت')}${btn('gifts',x.id,'gift','هدية')}${btn('prof',x.id,'eye','الملف')}</div></article>`:''}).join('')}</div>`},
+rank(){if(!board().length)return empty();const all=board(),top=all.filter(crowned),l=all.filter(x=>cat==='الكل'||x.cat===cat),w=all[0];return `${w?`<div class="box hero"><small>نجم الأسبوع العالمي</small><h1 class="big">${E(w.n)}</h1>${who(w)}${acts(w)}</div>`:''}<h2>نخبة القمة المتوجون</h2><div class="row">${top.map(x=>`<div class="box gold" style="width:auto">${who(x)}</div>`).join('')}</div><h2>الترتيب التلقائي</h2><div class="row">${['الكل',...CATS].map(c=>btn('cat',c,'',c,c===cat?'on':'')).join('')}</div><div class="grid" style="margin-top:10px">${l.map((x,i)=>card(x,all.indexOf(x),i?'s2':'s4')).join('')||'<div class="box m">لا يوجد صناع في هذا التخصص بعد.</div>'}</div>`},
+ads(){if(!board().length)return empty();const l=board().filter(x=>crowned(x)&&x.vis>=1000).sort((a,b)=>b.er-a.er);return `<h2>الإعلانات والرعايات</h2><p class="m">المتوجون أصحاب آلاف الزيارات، الأعلى تفاعلاً أولاً.</p><div class="grid">${l.map((x,i)=>`<article class="box gold ${i?'s3':'s6'}">${who(x)}<div class="row"><b class="n big">${x.vis.toLocaleString('en')}</b><small>زيارة</small><b class="n big">${x.er}%</b><small>تفاعل</small></div>${btn('ask',x.id,'ad','استفسار عن إعلان','p')}${acts(x)}</article>`).join('')||'<div class="box m">لم يتأهل أي صانع بعد. يظهر هنا المتوجون الذين بلغوا 1000 زيارة.</div>'}</div>`},
+fans(){const l=S.u.filter(x=>x.type==='f').sort((a,b)=>b.act-a.act);return `<h2>ساحة الجمهور والمصوتين</h2><div class="grid"><div class="box s2"><input id="fn" placeholder="اسمك"><input id="fb" placeholder="بيو قصير">${pick('fi')}${btn('joinfan',0,'plus','تسجيل مجاني','p')}</div><div class="box s4"><b>أكثر المصوتين والداعمين نشاطاً</b>${l.map((x,i)=>`<div style="border-bottom:1px solid var(--l);padding:8px 0"><small>المركز ${i+1}، النشاط ${x.act}، النقاط ${pts(x)}</small>${who(x)}${acts(x)}</div>`).join('')||'<p class="m">سجّل لتكون أول الداعمين.</p>'}</div></div>`},
+join(){const me=U(S.me),mine=S.ads.filter(a=>a.u===S.me);return `<h2>التسجيل وإثبات الملكية</h2>${me?`<div class="box">${who(me)}<p>${me.st==='pending'?`قيد المراجعة الصارمة. ضع الكود <b class="big">${me.code}</b> في بايو تيك توك حتى تعتمدك الإدارة.`:'حسابك معتمد.'}</p>${pick('me_img',me.id)}</div>${mine.map(adRow).join('')}`:''}<div class="box" style="margin-top:8px"><input id="cn" placeholder="الاسم"><input id="ch" dir="ltr" placeholder="@username"><select id="cc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>${pick('ci')}<small>لقطة شاشة للبايو (اختياري، يمكنك الاعتماد على الكود)</small><input id="cs" type="file" accept="image/*">${btn('joinc',0,'id','توليد كود التحقق','p')}</div>`},
+admin(){return `<h2>لوحة الإدارة</h2><div class="box tbl"><table>${S.u.map(x=>`<tr><td>${av(x)}</td><td>${E(x.n)}<br><small>${E(x.h||'جمهور')} ${x.code||''}</small></td><td>${x.st==='ok'?'معتمد':x.st==='ban'?'محظور':'قيد المراجعة'}</td><td>${pts(x)}</td><td>${x.hasProof?btn('proof',x.id,'','الإثبات'):''} ${x.st!=='ok'?btn('approve',x.id,'','قبول'):''} ${btn('tv',x.id,'ok',verified(x)?'سحب التوثيق':'توثيق')} ${btn('tc',x.id,'crown',crowned(x)?'سحب التاج':'تاج')} ${btn('edit',x.id,'','تعديل')} ${btn('ban',x.id,'',x.st==='ban'?'رفع الحظر':'حظر')} ${btn('del',x.id,'','حذف')}</td><td>${pick('ad'+x.id,x.id)}</td></tr>`).join('')}</table></div><h2>طلبات الإعلانات (${S.ads.length})</h2>${S.ads.map(adRow).join('')||'<p class="m">لا توجد طلبات بعد.</p>'}`}};
+const adRow=a=>`<div class="box" style="margin-top:8px"><b>${E(a.co)}</b> إلى ${E(U(a.u)?.n||'محذوف')}<br><bdi>${E(a.wa)}</bdi>، الميزانية: ${E(a.b)}<p class="m">${E(a.d)}</p></div>`;
+
+/* ===== الملف الشخصي والبث المباشر ===== */
+Object.assign(V,{
+prof(){const x=U(cur);if(!x||x.st!=='ok'&&x.id!==S.me)return '<div class="box m">الحساب غير متاح.</div>'+btn('go','home','','عودة');
+  const ps=S.p.filter(p=>p.u===x.id),lv=S.live.find(r=>r.u===x.id),i=board().indexOf(x);
+  return `${btn('go','rank','','رجوع')}<div class="box ${crowned(x)?'gold':''}" style="margin-top:8px">${who(x)}<p class="m">${E(x.bio)}</p>${lv?btn('enter',lv.id,'live','بث مباشر الآن','p'):''}
+  <div class="row" style="margin:10px 0">${[['متابع',x.fl],['مشاهدة للملف',x.vis],['نقطة',pts(x)],['صوت',x.v],['نقاط هدايا',x.g],['المركز',i<0?'-':'#'+(i+1)]].map(([t,n])=>`<div class="box" style="min-width:92px;padding:8px"><b class="n big">${n}</b><br><small>${t}</small></div>`).join('')}</div>${acts(x)}</div>
+  <h2>منشوراته</h2>${ps.map(p=>`<div class="box" style="margin-bottom:8px"><p>${E(p.t)}</p><small>${p.l} إعجاب</small></div>`).join('')||'<p class="m">لا منشورات بعد.</p>'}`},
+live(){const me=U(S.me),can=me&&me.st==='ok'&&(me.type==='c'||rising(me)),r=S.live.find(x=>x.id===room);if(room&&!r)room=0;
+  if(r){const x=U(r.u),mine=x&&x.id===S.me;return `<h2>${I('live')} ${E(r.title)}</h2><div class="grid"><div class="box s4 gold">${x?who(x):''}<p class="m">مشاهدون الآن: <b class="n big">${r.n}</b> &nbsp; نقاط هذا البث: <b class="n big">${r.total}</b></p>${mine?btn('endlive',0,'','إنهاء البث','p'):btn('leave',0,'','مغادرة الغرفة')}${x?btn('prof',x.id,'eye','الملف الشخصي'):''}</div>
+  <div class="box s2">${mine?'':Object.entries(LG).map(([k,[n,c,ic]])=>btn('lsend',r.id+':'+k,ic,`${n} +${c}`)).join(' ')}<p class="m">رصيدك ${S.bal}</p>${r.feed.map(f=>`<div><b>${E(f.w)}</b> أرسل ${E(f.n)} (+${f.c})</div>`).join('')||'<small>لا هدايا بعد</small>'}</div></div>`}
+  return `<h2>البث المباشر</h2>${can?`<div class="box"><input id="lt" maxlength="80" placeholder="عنوان البث">${btn('golive',0,'live','ابدأ بثاً مباشراً','p')}</div>`:'<div class="box m">البث متاح لصناع المحتوى المعتمدين.</div>'}
+  <div class="grid" style="margin-top:8px">${S.live.map(r=>{const x=U(r.u);return x?`<article class="box s3 ${crowned(x)?'gold':''}">${who(x)}<p><b>${E(r.title)}</b></p><small>${r.n} مشاهد</small><br>${btn('enter',r.id,'live','دخول الغرفة','p')}</article>`:''}).join('')||'<div class="box m">لا توجد بثوث الآن.</div>'}</div>`}
+});
+
+/* ===== الرسم والتنبيهات ===== */
+const $=id=>document.getElementById(id);
+function render(){
+$('nav').innerHTML=[['home','الرئيسية'],['rank','الترتيب'],['ads','الإعلانات'],['fans','الجمهور'],['live','البث'],['join','التسجيل']].map(([k,t])=>btn('go',k,k==='join'?'id':k==='ads'?'ad':k,t,page===k?'on':'')).join('');
+$('app').innerHTML=`<div class="row" style="justify-content:space-between"><h1>لوما</h1><small>${I('gift')} رصيدك ${S.bal} نقطة</small></div>${page==='rank'?'':star()}${V[page]()}<footer>${btn('login',0,'id','دخول الإدارة')}</footer>`;
+$('tk').textContent=S.log.slice(0,6).join('  |  ')||'أهلاً بك في لوما، كن أول المنضمين'}
+let tm;function toast(t){const e=$('ts');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(()=>e.style.display='none',2500);return false}
+const modal=h=>{$('mb').innerHTML=h+btn('close',0,'','إغلاق');$('md').style.display='grid'};
+const close=()=>$('md').style.display='none';
+const val=id=>$(id).value.trim();
+/* لقطة الإثبات تُضغط بحجم أكبر لتبقى مقروءة */
+const readProof=()=>$('cs').files[0]?shrink($('cs').files[0],700,false):'';
+/* تسجيل تفاعل: سجل حي ونشاط العضو */
+function act(msg,x){S.log.unshift(msg);S.log.length=Math.min(S.log.length,20);if(x)x.vis++;const me=U(S.me);if(me)me.act++;toast(msg)}
+
+/* ===== الأحداث (كلها تمر عبر السيرفر) ===== */
+const q=async(a,b={})=>{const j=await api('act',{a,...b});return j.err?false:j};
+const ax=async(a,b={})=>{const j=await api('admin',{a,...b});return j.err?false:j};
+const A={
+go:k=>{page=k;if(k!=='live'&&!S.live.some(r=>r.id===room&&r.u===S.me))room=0;scrollTo(0,0)},
+cat:c=>cat=c,close,
+follow:id=>q('follow',{id}),vote:id=>q('vote',{id}),like:id=>q('like',{id}),
+prof(id){cur=+id;page='prof';scrollTo(0,0);return q('view',{id})},
+enter(id){room=+id;page='live';scrollTo(0,0);return api('state',{})},
+leave:()=>{room=0},
+async golive(){const j=await q('golive',{title:val('lt')});if(j){const r=S.live.find(x=>x.u===S.me);if(r)room=r.id}return j},
+async endlive(){await q('endlive');room=0},
+lsend(v){const[r,k]=v.split(':');return q('lgift',{room:r,k})},
+gifts(id){modal(`<h3>هدية إلى ${E(U(id).n)}</h3><p class="m">رصيدك ${S.bal}</p>${Object.entries(GIFTS).map(([k,[n,c]])=>btn('send',id+':'+k,k,`${n} +${c}`)).join(' ')} `)},
+send(v){const[id,k]=v.split(':');close();return q('gift',{id,k})},
+post:()=>q('post',{t:val('post')}),
+ask(id){modal(`<h3>استفسار عن إعلان</h3><input id="co" placeholder="اسم الشركة"><input id="wa" inputmode="tel" placeholder="رقم واتساب"><textarea id="ad" placeholder="تفاصيل الإعلان"></textarea><input id="bg" placeholder="الميزانية">${btn('sendad',id,'ad','إرسال الطلب','p')} `)},
+async sendad(id){const j=await q('ask',{id,co:val('co'),wa:val('wa'),d:val('ad'),b:val('bg')});if(j)close();return j},
+async joinfan(){const n=val('fn');if(!n)return toast('اكتب اسمك');const j=await q('joinfan',{n,bio:val('fb'),img:pic.fi||''});if(j)delete pic.fi;return j},
+async joinc(){const n=val('cn'),h=val('ch').toLowerCase();if(!n||!/^@[\w.]{2,24}$/.test(h))return toast('اكتب الاسم ويوزر يبدأ بـ @');
+  const j=await q('joinc',{n,h,c:val('cc'),img:pic.ci||'',proof:await readProof()});if(j)delete pic.ci;return j},
+login(){if(admin){page='admin';return}modal(`<h3>كلمة مرور الإدارة</h3><input id="pw" type="password">${btn('auth',0,'id','دخول','p')} `)},
+async auth(){let j;try{j=await(await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:$('pw').value})})).json()}catch(e){j={err:'تعذّر الاتصال'}}
+  if(!j.tk)return toast(j.err||'خطأ');TK=j.tk;try{sessionStorage.lt=TK}catch(e){}close();page='admin';await api('state',{})},
+approve:id=>ax('approve',{id}),tv:id=>ax('tv',{id,to:!verified(U(id))}),tc:id=>ax('tc',{id,to:!crowned(U(id))}),ban:id=>ax('ban',{id}),
+async proof(id){const j=await ax('proof',{id});if(j)modal(`<img src="${E(j.img)}" style="max-width:100%" alt="إثبات">`)},
+del(id){modal(`<p>حذف ${E(U(id).n)} نهائياً؟</p>${btn('delok',id,'','نعم، احذف','p')} `)},
+async delok(id){close();return ax('del',{id})},
+edit(id){const x=U(id);modal(`<h3>${E(x.n)}</h3>${[['v','الأصوات'],['g','نقاط الهدايا'],['fl','المتابعون'],['vis','الزيارات'],['er','التفاعل %']].map(([k,t])=>`<small>${t}</small><input id="e_${k}" type="number" min="0" value="${x[k]}">`).join('')}${btn('savee',id,'','حفظ','p')} `)},
+savee(id){const d={};['v','g','fl','vis','er'].forEach(k=>d[k]=+$('e_'+k).value||0);close();return ax('edit',{id,d})}};
+const ADMIN=['approve','tv','tc','ban','proof','del','delok','edit','savee'];
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(ADMIN.includes(a)&&!admin)return;if(await A[a](b.dataset.id)===false)return;save();if(a!=='close')render()});
+/* ===== الإقلاع: تحميل الحالة المشتركة ثم تحديث دوري (البث والهدايا لحظياً) ===== */
+async function boot(){render();await api('state',{});render();
+  setInterval(async()=>{if(room||page==='live'){await api('state',{});if(page==='live')render()}},4000)}
+boot();
+</script>
+</body>
+</html>
